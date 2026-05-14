@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Code Heart</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+background:#000;
+overflow:hidden;
+width:100vw;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:Consolas, monospace;
+}
+
+button{
+padding:18px 38px;
+font-size:22px;
+border:none;
+border-radius:14px;
+background:#ff0055;
+color:white;
+cursor:pointer;
+box-shadow:0 0 25px #ff0055;
+transition:.3s;
+position:absolute;
+z-index:10;
+font-family:Consolas, monospace;
+}
+
+button:hover{
+transform:scale(1.08);
+}
+
+canvas{
+position:absolute;
+top:0;
+left:0;
+}
+</style>
+</head>
+<body>
+
+<button id="start">
+run_heart.exe ❤️
+</button>
+
+<canvas id="canvas"></canvas>
+
+<script>
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+const startBtn = document.getElementById("start");
+
+let w,h,time=0,started=false;
+
+function resize(){
+w = canvas.width = window.innerWidth;
+h = canvas.height = window.innerHeight;
+}
+resize();
+
+window.addEventListener("resize",resize);
+
+startBtn.onclick = ()=>{
+
+startBtn.style.display = "none";
+
+started = true;
+
+animate();
+};
+
+function heartShape(t){
+
+return{
+
+x:16*Math.pow(Math.sin(t),3),
+
+y:13*Math.cos(t)
+-5*Math.cos(2*t)
+-2*Math.cos(3*t)
+-Math.cos(4*t)
+
+};
+}
+
+function animate(){
+
+if(!started)return;
+
+ctx.clearRect(0,0,w,h);
+
+const mobile = w < 700;
+
+const scale = mobile ? 12 : 20;
+
+ctx.fillStyle = "#ff4d88";
+
+ctx.font = mobile
+? "bold 10px Consolas"
+: "bold 15px Consolas";
+
+ctx.textAlign = "center";
+
+for(let t=0;t<Math.PI*2;t+=0.07){
+
+const p = heartShape(t);
+
+const pulse =
+1 + Math.sin(time*0.05)*0.08;
+
+const floating =
+Math.sin(time*0.04+t*6)*8;
+
+ctx.fillText(
+'I_LOVE_YOU();',
+w/2 + p.x*scale*pulse,
+h/2 - p.y*scale*pulse + floating
+);
+}
+
+time++;
+
+requestAnimationFrame(animate);
+}
+</script>
+
+</body>
+</html>
